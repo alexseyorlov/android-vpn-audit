@@ -28,7 +28,7 @@ ENV = {
     "GIT_CONFIG_KEY_0": "core.hooksPath",
     "GIT_CONFIG_VALUE_0": "/dev/null",
 }
-for sdk_variable in ("ANDROID_HOME", "ANDROID_SDK_ROOT"):
+for sdk_variable in ("ANDROID_HOME", "ANDROID_SDK_ROOT", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY"):
     if sdk_variable in os.environ:
         ENV[sdk_variable] = os.environ[sdk_variable]
 DEPENDENCIES = {
