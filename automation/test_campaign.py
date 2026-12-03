@@ -91,7 +91,6 @@ class CampaignTest(unittest.TestCase):
         def outcome(checkout, task, description, timeout):
             (checkout / "build.sh").write_text("#!/bin/sh\n")
             (checkout / "PROJECT_STATE.md").write_text("Verified\n")
-            run.git(checkout, "add", ".")
             return {"status": "success", "build": "passed", "tests": "passed"}
 
         def failed(*args):

@@ -54,7 +54,6 @@ class IntegrationTest(unittest.TestCase):
         def mock(checkout, task, description, timeout):
             (checkout / "build.sh").write_text("#!/bin/sh\n")
             (checkout / "PROJECT_STATE.md").write_text("Verified\n")
-            run.git(checkout, "add", ".")
             return {"status": "success", "build": "passed", "tests": "passed"}
 
         slot = {"task": "P0-01", "description": "Build", "id": "2026-01-02/09:00"}

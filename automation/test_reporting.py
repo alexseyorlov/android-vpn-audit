@@ -76,7 +76,6 @@ class PublicationTest(unittest.TestCase):
         def mock(checkout, task, description, timeout):
             (checkout / "build.sh").write_text("#!/bin/sh\n")
             (checkout / "PROJECT_STATE.md").write_text("Verified\n")
-            run.git(checkout, "add", ".")
             return {"status": "success", "build": "passed", "tests": "passed"}
 
         with patch.dict(os.environ, {"VPN_AUDIT_AUTO_PUSH": "0"}):

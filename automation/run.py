@@ -104,7 +104,7 @@ def chatgpt_login():
 def codex(workspace, task, description, timeout):
     prompt = f"""Read AGENTS.md and PROJECT_STATE.md. Work only on {task} {description}
 in this disposable checkout. Finish implementation and run the APK build and
-applicable tests. Update PROJECT_STATE.md. Stage only task files. Do not commit,
+applicable tests. Update PROJECT_STATE.md. Leave only task-related file changes. Do not stage or commit,
 push, change branches, or read secrets. The controller creates the commit.
 Reply with a JSON object only. Include status (success or blocked), build
 (passed or failed or unavailable), tests (passed or failed or not-applicable
@@ -201,9 +201,9 @@ def execute(workspace, slot, cutoff, runner=codex, login=chatgpt_login):
 
         if (git(checkout, "rev-parse", "HEAD") != original
                 or git(checkout, "symbolic-ref", "--short", "HEAD") != BRANCH
-                or git(checkout, "diff", "--name-only")
-                or git(checkout, "ls-files", "--others", "--exclude-standard")):
-            raise ValueError("Task changed Git history or left unstaged changes.")
+                or git(checkout, "diff", "--cached", "--name-only")):
+            raise ValueError("Task changed Git history or index.")
+        git(checkout, "add", "-A")
         staged = git(checkout, "diff", "--cached", "--name-only").splitlines()
         if "PROJECT_STATE.md" not in staged or len(staged) < 2:
             return {**status, "blocker": "Missing staged task changes or state update."}
