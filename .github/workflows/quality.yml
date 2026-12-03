@@ -34,6 +34,8 @@ jobs:
           if [[ -f scripts/test.sh ]]; then bash scripts/test.sh; fi
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ""
       - name: Install pinned Android components
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build twice and verify the unsigned APK
