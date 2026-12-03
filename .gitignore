@@ -1,0 +1,23 @@
+# Android SDK
+sdk/
+sdk-tools.zip
+
+# Build artifacts
+app/build/
+*.apk
+*.idsig
+*.class
+*.dex
+
+# Signing keys and secrets
+*.keystore
+*.jks
+*.env
+
+# Backups
+app-v1-backup/
+
+# Local configuration
+local.properties
+.idea/
+.gradle/
