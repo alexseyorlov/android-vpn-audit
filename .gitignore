@@ -21,3 +21,7 @@ app-v1-backup/
 local.properties
 .idea/
 .gradle/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
