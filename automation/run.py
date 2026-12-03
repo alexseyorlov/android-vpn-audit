@@ -155,6 +155,15 @@ Wrap up at least 15 seconds before your time limit."""
         result = json.loads(final)
         if not isinstance(result, dict):
             raise ValueError("Invalid Codex result.")
+        state_root = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state"))
+        directory = Path(os.environ.get("STATE_DIRECTORY", state_root / "android-vpn-audit"))
+        diagnostics = directory / "diagnostics"
+        diagnostics.mkdir(mode=0o700, parents=True, exist_ok=True)
+        diagnostic_file = diagnostics / "last-result.json"
+        fd = os.open(diagnostic_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as diagnostic:
+            os.fchmod(diagnostic.fileno(), 0o600)
+            json.dump(result, diagnostic, ensure_ascii=False, indent=2)
         return result
 
 
