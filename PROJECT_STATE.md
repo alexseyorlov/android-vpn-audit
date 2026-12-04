@@ -18,3 +18,10 @@
 - ZIP timestamps are UTC with two-second resolution and clamp to the ZIP range (1980 through 2107). An unset epoch uses 1980-01-01 UTC. Byte equality was verified with the toolchain above. Other JDK patches, SDK revisions, tool builds, hosts, or effective timestamps may change the output.
 - All 14 automation tests passed. Bash syntax, the default timestamp, rejection of relative output paths and invalid epochs, and preservation of existing output after failure passed. Device checks are pending manual validation. No build blockers remain.
 - Next task is P0-02, APK verification.
+
+## P0-05 completed
+
+- Expanded Git ignores for local signing files, environment variants, Android build outputs and temporary directories, and common campaign state, notification settings, logs, diagnostics, and service overrides. Documented where to keep private files and signed output.
+- Built the unsigned APK in a temporary directory with JDK 17 and Android Build Tools 35.0.0. Archive integrity, expected entry names, DEX magic, alignment, and absence of signature entries and the APK signing block passed.
+- All 14 automation tests and 37 filename-only ignore checks passed. No tracked files matched the ignore rules. No local secret files were opened. No blockers. Device checks remain pending manual validation.
+- Next in the backlog after P0-05 is P0-06, build, verification, signing, and troubleshooting documentation. The prior P0-02 handoff still applies to unfinished earlier work.

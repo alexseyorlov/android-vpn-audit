@@ -3,8 +3,12 @@ sdk/
 sdk-tools.zip
 
 # Build artifacts
+/build/
 app/build/
+.build-apk.*/
 *.apk
+*.aab
+*.apks
 *.idsig
 *.class
 *.dex
@@ -12,7 +16,14 @@ app/build/
 # Signing keys and secrets
 *.keystore
 *.jks
+*.p12
+*.pfx
+*.key
+*.pk8
 *.env
+.env.*
+keystore.properties
+signing.properties
 
 # Backups
 app-v1-backup/
@@ -21,6 +32,27 @@ app-v1-backup/
 local.properties
 .idea/
 .gradle/
+
+# Local automation state, diagnostics, and configuration
+android-vpn-audit/
+/campaign.json
+/controlled.json
+/integration.json
+/diagnostics/
+/reports/
+/paused
+/lock
+/automation/campaign.json
+/automation/controlled.json
+/automation/integration.json
+/automation/diagnostics/
+/automation/reports/
+/automation/paused
+/automation/lock
+*.log
+telegram.json
+telegram-config.json
+*.service.d/
 
 # Python bytecode cache
 __pycache__/

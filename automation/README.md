@@ -26,6 +26,9 @@ outcomes without raw agent output. A service interruption can leave timestamps
 or verification fields unavailable. A committed slot can be recovered by its
 Git trailer.
 
+Keep the campaign state directory, diagnostics, and systemd overrides outside
+the checkout. The ignore rules cover common local copies of these files.
+
 ## Install without activating
 
 Use a clean independent clone at `~/Документы/android-vpn-audit-automation` on
