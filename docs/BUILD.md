@@ -42,7 +42,10 @@ The application is built using standard Android SDK command-line tools:
 
 Each developer must generate and maintain their own signing key.
 
-Private signing keys and passwords must never be committed to the repository.
+Store private signing keys, signing property files, and passwords outside the
+checkout. Write signed APKs and any accompanying signature files to a local
+output directory outside the checkout. The build script produces an unsigned APK
+from the application manifest and compiled Java sources.
 
 ## 5. Installation
 

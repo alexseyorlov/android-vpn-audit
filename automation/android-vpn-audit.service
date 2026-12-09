@@ -1,0 +1,17 @@
+[Unit]
+Description=Android VPN Audit controlled development run
+
+[Service]
+Type=exec
+WorkingDirectory=%h/Документы/android-vpn-audit-automation
+StateDirectory=android-vpn-audit
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 automation/run.py
+RuntimeMaxSec=14min 55s
+TimeoutStopSec=5s
+KillMode=control-group
+Restart=no
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal

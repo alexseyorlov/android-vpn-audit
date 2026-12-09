@@ -1,0 +1,12 @@
+[Unit]
+Description=Check randomized Android VPN Audit campaign slots
+
+[Timer]
+OnCalendar=*-*-* 09:00..45:00
+OnCalendar=*-*-* 10:05:00
+AccuracySec=1s
+Persistent=false
+WakeSystem=false
+
+[Install]
+WantedBy=timers.target

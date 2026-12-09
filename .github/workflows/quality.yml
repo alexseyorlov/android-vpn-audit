@@ -1,0 +1,62 @@
+name: Quality
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [automation/campaign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 automation/secret_gate.py HEAD
+
+  apk:
+    name: APK build and tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run automated tests
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s automation -v
+          if [[ -f scripts/test.sh ]]; then bash scripts/test.sh; fi
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ""
+      - name: Install pinned Android components
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build twice and verify the unsigned APK
+        env:
+          TZ: UTC
+          LC_ALL: C.UTF-8
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          export SOURCE_DATE_EPOCH
+          first="$(mktemp -d)"
+          second="$(mktemp -d)"
+          bash scripts/build-apk.sh --output "$first/audit.apk"
+          bash scripts/build-apk.sh --output "$second/audit.apk"
+          cmp "$first/audit.apk" "$second/audit.apk"
+          python3 - "$first/audit.apk" <<'PY'
+          import sys
+          import zipfile
+
+          with zipfile.ZipFile(sys.argv[1]) as apk:
+              if apk.testzip() is not None or not {"AndroidManifest.xml", "classes.dex"} <= set(apk.namelist()):
+                  raise SystemExit("APK contents failed verification")
+          PY
